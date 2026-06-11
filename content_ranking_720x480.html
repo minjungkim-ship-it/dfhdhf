@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <title>주간 인기 키워드 순위 — 720px</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    }
+
+    .card {
+      position: relative;
+      width: 720px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .bg-mark {
+      position: absolute;
+      right: -10px; bottom: -10px;
+      font-size: 180px; font-weight: 900;
+      color: rgba(255,79,123,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .title-wrap { display: flex; align-items: center; gap: 10px; }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #FF4F7B;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .title {
+      font-size: 20px; font-weight: 700;
+      color: rgba(0,0,0,0.85);
+      letter-spacing: -0.5px;
+    }
+    .period {
+      font-size: 14px; font-weight: 600;
+      color: rgba(0,0,0,0.75);
+    }
+
+    .divider {
+      width: 100%; height: 1px;
+      background: rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+
+    .section { display: flex; flex-direction: column; }
+    .section:not(:last-child) {
+      border-right: 1px solid rgba(0,0,0,0.08);
+      padding-right: 14px;
+      margin-right: 14px;
+    }
+
+    .col-header {
+      display: grid;
+      grid-template-columns: 30px 1fr 52px;
+      align-items: center;
+      padding: 0 4px 7px 4px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      margin-bottom: 2px;
+    }
+    .col-label {
+      font-size: 13px; font-weight: 600;
+      color: rgba(0,0,0,0.75);
+      text-align: center;
+    }
+    .col-label.kw { text-align: left; }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 30px 1fr 52px;
+      align-items: center;
+      padding: 5px 4px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+      cursor: default;
+    }
+    .rank-row:hover { background: rgba(0,0,0,0.03); }
+
+    /* 상위 3개 행 하이라이트 */
+    .rank-row.top-row {
+      background: rgba(255,79,123,0.06);
+      border-radius: 6px;
+    }
+    .rank-row.top-row:hover { background: rgba(255,79,123,0.11); }
+
+    .rank-num {
+      font-size: 14px; font-weight: 800;
+      color: rgba(0,0,0,0.65);
+      text-align: center;
+    }
+
+    /* 1위: 핑크 텍스트 */
+    .rank-num.rank-1 { color: #FF4F7B; }
+    /* 2위: 핑크 텍스트 */
+    .rank-num.rank-2 { color: #FF4F7B; }
+    /* 3위: 핑크 텍스트 */
+    .rank-num.rank-3 { color: #FF4F7B; }
+
+    .rank-kw {
+      font-size: 15px; font-weight: 600;
+      color: rgba(0,0,0,0.88);
+      letter-spacing: -0.2px;
+    }
+    .rank-row.top-row .rank-kw { font-weight: 700; }
+
+    .rank-change { text-align: center; }
+    .change-up   { font-size: 13px; font-weight: 700; color: #FF4F7B; }
+    .change-down { font-size: 13px; font-weight: 700; color: rgba(80,120,220,0.90); }
+    .change-same { font-size: 13px; font-weight: 600; color: rgba(0,0,0,0.55); }
+    /* NEW: 사각형 박스 (rank와 구분) */
+    .change-new {
+      display: inline-flex; align-items: center;
+      background: rgba(255,79,123,0.12);
+      border: 1.5px solid #FF4F7B;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px; font-weight: 800;
+      color: #FF4F7B;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="bg-mark">★</div>
+
+    <div class="header">
+      <div class="title-wrap">
+        <span class="dot"></span>
+        <span class="title">6월 1주차 주간 인기 키워드 순위</span>
+      </div>
+      <span class="period">5.29 — 6.4</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sections">
+      <!-- 1~20 -->
+      <div class="section">
+        <div class="col-header">
+          <span class="col-label">순위</span>
+          <span class="col-label kw">키워드</span>
+          <span class="col-label">변동</span>
+        </div>
+        <div class="rank-row top-row"><span class="rank-num rank-1">01</span><span class="rank-kw">반팔</span><div class="rank-change"><span class="change-same">—</span></div></div>
+        <div class="rank-row top-row"><span class="rank-num rank-2">02</span><span class="rank-kw">나시</span><div class="rank-change"><span class="change-up">▲ 1</span></div></div>
+        <div class="rank-row top-row"><span class="rank-num rank-3">03</span><span class="rank-kw">반바지</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">04</span><span class="rank-kw">반팔티</span><div class="rank-change"><span class="change-same">—</span></div></div>
+        <div class="rank-row"><span class="rank-num">05</span><span class="rank-kw">바지</span><div class="rank-change"><span class="change-up">▲ 3</span></div></div>
+        <div class="rank-row"><span class="rank-num">06</span><span class="rank-kw">원피스</span><div class="rank-change"><span class="change-same">—</span></div></div>
+        <div class="rank-row"><span class="rank-num">07</span><span class="rank-kw">가방</span><div class="rank-change"><span class="change-same">—</span></div></div>
+        <div class="rank-row"><span class="rank-num">08</span><span class="rank-kw">가디건</span><div class="rank-change"><span class="change-up">▲ 3</span></div></div>
+        <div class="rank-row"><span class="rank-num">09</span><span class="rank-kw">블라우스</span><div class="rank-change"><span class="change-up">▲ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">10</span><span class="rank-kw">버뮤다</span><div class="rank-change"><span class="change-down">▼ 5</span></div></div>
+        <div class="rank-row"><span class="rank-num">11</span><span class="rank-kw">여름 가디건</span><div class="rank-change"><span class="change-up">▲ 2</span></div></div>
+        <div class="rank-row"><span class="rank-num">12</span><span class="rank-kw">슬랑이</span><div class="rank-change"><span class="change-up">▲ 6</span></div></div>
+        <div class="rank-row"><span class="rank-num">13</span><span class="rank-kw">여름바지</span><div class="rank-change"><span class="change-down">▼ 4</span></div></div>
+        <div class="rank-row"><span class="rank-num">14</span><span class="rank-kw">말랑이</span><div class="rank-change"><span class="change-down">▼ 2</span></div></div>
+        <div class="rank-row"><span class="rank-num">15</span><span class="rank-kw">셔츠</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">16</span><span class="rank-kw">목걸이</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">17</span><span class="rank-kw">수영복</span><div class="rank-change"><span class="change-up">▲ 7</span></div></div>
+        <div class="rank-row"><span class="rank-num">18</span><span class="rank-kw">후드집업</span><div class="rank-change"><span class="change-up">▲ 8</span></div></div>
+        <div class="rank-row"><span class="rank-num">19</span><span class="rank-kw">치마</span><div class="rank-change"><span class="change-down">▼ 3</span></div></div>
+        <div class="rank-row"><span class="rank-num">20</span><span class="rank-kw">하객룩</span><div class="rank-change"><span class="change-up">▲ 10</span></div></div>
+      </div>
+
+      <!-- 21~40 -->
+      <div class="section">
+        <div class="col-header">
+          <span class="col-label">순위</span>
+          <span class="col-label kw">키워드</span>
+          <span class="col-label">변동</span>
+        </div>
+        <div class="rank-row"><span class="rank-num">21</span><span class="rank-kw">폰케이스</span><div class="rank-change"><span class="change-down">▼ 2</span></div></div>
+        <div class="rank-row"><span class="rank-num">22</span><span class="rank-kw">팔찌</span><div class="rank-change"><span class="change-up">▲ 5</span></div></div>
+        <div class="rank-row"><span class="rank-num">23</span><span class="rank-kw">청바지</span><div class="rank-change"><span class="change-down">▼ 2</span></div></div>
+        <div class="rank-row"><span class="rank-num">24</span><span class="rank-kw">반지</span><div class="rank-change"><span class="change-up">▲ 7</span></div></div>
+        <div class="rank-row"><span class="rank-num">25</span><span class="rank-kw">오프숄더</span><div class="rank-change"><span class="change-down">▼ 3</span></div></div>
+        <div class="rank-row"><span class="rank-num">26</span><span class="rank-kw">필통</span><div class="rank-change"><span class="change-up">▲ 6</span></div></div>
+        <div class="rank-row"><span class="rank-num">27</span><span class="rank-kw">여름</span><div class="rank-change"><span class="change-down">▼ 10</span></div></div>
+        <div class="rank-row"><span class="rank-num">28</span><span class="rank-kw">비키니</span><div class="rank-change"><span class="change-up">▲ 9</span></div></div>
+        <div class="rank-row"><span class="rank-num">29</span><span class="rank-kw">잠옷</span><div class="rank-change"><span class="change-down">▼ 4</span></div></div>
+        <div class="rank-row"><span class="rank-num">30</span><span class="rank-kw">롱슬리브</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">31</span><span class="rank-kw">버뮤다 팬츠</span><div class="rank-change"><span class="change-down">▼ 11</span></div></div>
+        <div class="rank-row"><span class="rank-num">32</span><span class="rank-kw">아이폰 케이스</span><div class="rank-change"><span class="change-up">▲ 2</span></div></div>
+        <div class="rank-row"><span class="rank-num">33</span><span class="rank-kw">여름옷</span><div class="rank-change"><span class="change-down">▼ 10</span></div></div>
+        <div class="rank-row"><span class="rank-num">34</span><span class="rank-kw">흠뻑쇼</span><div class="rank-change"><span class="change-up">▲ 53</span></div></div>
+        <div class="rank-row"><span class="rank-num">35</span><span class="rank-kw">부츠컷</span><div class="rank-change"><span class="change-up">▲ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">36</span><span class="rank-kw">파우치</span><div class="rank-change"><span class="change-down">▼ 8</span></div></div>
+        <div class="rank-row"><span class="rank-num">37</span><span class="rank-kw">쪼리</span><div class="rank-change"><span class="change-up">▲ 4</span></div></div>
+        <div class="rank-row"><span class="rank-num">38</span><span class="rank-kw">크런치 슬랑이</span><div class="rank-change"><span class="change-up">▲ 11</span></div></div>
+        <div class="rank-row"><span class="rank-num">39</span><span class="rank-kw">모자</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">40</span><span class="rank-kw">티셔츠</span><div class="rank-change"><span class="change-down">▼ 7</span></div></div>
+      </div>
+
+      <!-- 41~60 -->
+      <div class="section">
+        <div class="col-header">
+          <span class="col-label">순위</span>
+          <span class="col-label kw">키워드</span>
+          <span class="col-label">변동</span>
+        </div>
+        <div class="rank-row"><span class="rank-num">41</span><span class="rank-kw">캡나시</span><div class="rank-change"><span class="change-up">▲ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">42</span><span class="rank-kw">카프리팬츠</span><div class="rank-change"><span class="change-up">▲ 8</span></div></div>
+        <div class="rank-row"><span class="rank-num">43</span><span class="rank-kw">통통</span><div class="rank-change"><span class="change-down">▼ 3</span></div></div>
+        <div class="rank-row"><span class="rank-num">44</span><span class="rank-kw">청반바지</span><div class="rank-change"><span class="change-down">▼ 9</span></div></div>
+        <div class="rank-row"><span class="rank-num">45</span><span class="rank-kw">홀터넥</span><div class="rank-change"><span class="change-up">▲ 10</span></div></div>
+        <div class="rank-row"><span class="rank-num">46</span><span class="rank-kw">샌들</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">47</span><span class="rank-kw">바람막이</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">48</span><span class="rank-kw">기본티</span><div class="rank-change"><span class="change-down">▼ 4</span></div></div>
+        <div class="rank-row"><span class="rank-num">49</span><span class="rank-kw">케이스</span><div class="rank-change"><span class="change-down">▼ 1</span></div></div>
+        <div class="rank-row"><span class="rank-num">50</span><span class="rank-kw">이즈이즈</span><div class="rank-change"><span class="change-new">NEW</span></div></div>
+        <div class="rank-row"><span class="rank-num">51</span><span class="rank-kw">어텀</span><div class="rank-change"><span class="change-up">▲ 63</span></div></div>
+        <div class="rank-row"><span class="rank-num">52</span><span class="rank-kw">신발</span><div class="rank-change"><span class="change-same">—</span></div></div>
+        <div class="rank-row"><span class="rank-num">53</span><span class="rank-kw">키링</span><div class="rank-change"><span class="change-up">▲ 5</span></div></div>
+        <div class="rank-row"><span class="rank-num">54</span><span class="rank-kw">지갑</span><div class="rank-change"><span class="change-down">▼ 7</span></div></div>
+        <div class="rank-row"><span class="rank-num">55</span><span class="rank-kw">담요</span><div class="rank-change"><span class="change-up">▲ 24</span></div></div>
+        <div class="rank-row"><span class="rank-num">56</span><span class="rank-kw">상의</span><div class="rank-change"><span class="change-same">—</span></div></div>
+        <div class="rank-row"><span class="rank-num">57</span><span class="rank-kw">여름원피스</span><div class="rank-change"><span class="change-down">▼ 4</span></div></div>
+        <div class="rank-row"><span class="rank-num">58</span><span class="rank-kw">반팔셔츠</span><div class="rank-change"><span class="change-down">▼ 19</span></div></div>
+        <div class="rank-row"><span class="rank-num">59</span><span class="rank-kw">롱치마</span><div class="rank-change"><span class="change-down">▼ 5</span></div></div>
+        <div class="rank-row"><span class="rank-num">60</span><span class="rank-kw">모노키니</span><div class="rank-change"><span class="change-up">▲ 25</span></div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
